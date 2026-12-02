@@ -1,4 +1,4 @@
-# CellGemma Cross-Field Osteogenesis Imperfecta (OI) Discovery Suite
+# CellGemma Cross-Field Osteogenesis Imperfecta (OI) Discovery Suite, Part 3
 
 **Author:** Garrett M. Gloeb, University of Nebraska Medical Center  
 **Foundation Model:** [`google/cellgemma-e4b`](https://huggingface.co/google/cellgemma-e4b) (Apache 2.0, Gemma 4 E4B)
