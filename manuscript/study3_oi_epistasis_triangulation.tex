@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+
+\emergencystretch=3em
+\let\origunderscore\_
+\renewcommand{\_}{\origunderscore\allowbreak}
+
+\title{\textbf{Disease-State-Conditioned Epistasis and Multi-Omic Triangulation in Osteogenesis Imperfecta via Local Foundation Modeling}}
+
+\author{
+  Garrett M. Gloeb\\
+  University of Nebraska Medical Center, Omaha, NE, USA
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Preclinical transcriptomic screens frequently assume that small molecules and genetic perturbations act equivalently across healthy and mutant cells, obscuring disease-conditioned epistasis arising from chronic endoplasmic reticulum (ER) proteotoxicity and transforming growth factor-$\beta$ (TGF-$\beta$) activation in Osteogenesis Imperfecta (OI). Here, we executed 145 local foundation-model inferences (\texttt{google/cellgemma-e4b}, \texttt{bfloat16} MPS precision on Apple Silicon) by conditioning \texttt{CellGemma} individually on biological replicates from primary human \textit{COL1A1} p.G425S OI versus wild-type (WT) dermal fibroblasts (\texttt{GSE163812}, $n = 4$ WT vs.\ $n = 4$ \textit{425S}), peripheral whole blood from OI Types I, III, and IV patients versus healthy donors (\texttt{GSE160207}, $n = 5$ controls vs.\ $n = 7$ OI), and combinatorial \textit{COL1A1}-plus-modifier double-knockdowns, followed by Open Targets, STRING, Reactome, ChEMBL, and \texttt{GSE157587} TERCELOI pediatric trial triangulation. Across paired fibroblast replicates, panobinostat exhibited significant OI-selective rescue ($\Delta\Delta S_{\mathrm{steer}} = +0.19271$; $S_{\mathrm{WT}} = +0.08762 \rightarrow S_{\mathrm{OI}} = +0.28033$, Welch $p = 0.01726$; $42$ genes with $p < 0.05$, $34$ at $\mathrm{FDR} < 0.10$), suppressing \textit{IGFBP5} ($-0.58485$, $\mathrm{FDR} = 5.81 \times 10^{-4}$) and inducing Golgi COPI exchange factor \textit{GBF1} ($+0.18695$, $\mathrm{FDR} = 8.57 \times 10^{-4}$) selectively in OI cells while sparing WT controls. Conversely, ISRIB ($\Delta\Delta S = +0.01129$, $p = 0.438$) and carbamazepine ($\Delta\Delta S = -0.00554$, $p = 0.598$) acted as invariant core responses across both genotypes. Across replicate-conditioned CRISPR perturbations, silencing mutant \textit{COL1A1} yielded the strongest OI-selective therapeutic shift ($\Delta\Delta S = +0.28990$, $p = 0.00227$, $53$ genes at $\mathrm{FDR} < 0.10$), repressing \textit{DKK1} ($-0.83663$, $\mathrm{FDR} = 2.04 \times 10^{-4}$) and \textit{SERPINE1} ($-0.80755$, $\mathrm{FDR} = 6.85 \times 10^{-4}$), whereas \textit{XBP1} ($\Delta\Delta S = -0.13267$) and \textit{TGFBR1} ($\Delta\Delta S = -0.09705$, $p = 0.01399$, depleting \textit{TNFRSF11B} by $-0.87573$) knockdowns induced OI sensitization. In OI whole blood, \textit{IL6} stimulation deepened immune-stress suppression ($\Delta\Delta S = -0.10118$, $p = 0.0917$), upregulating \textit{CX3CR1} ($+1.263$) and \textit{CSF3R} ($+0.950$). Pairwise double-knockdown profiling across 12 modifiers on the \textit{425S} state demonstrated synthetic buffering for \textit{COL1A1+DDIT3} ($E_{\mathrm{steer}} = +0.12833$, attenuating apoptosis/inflammation by $-0.14700$) and \textit{COL1A1+TGFBR1} ($E_{\mathrm{steer}} = +0.07852$, restoring \textit{TNFRSF11B} by $+0.887$), contrasted with synthetic exacerbation upon co-deleting IRE1$\alpha$ (\textit{ERN1}, $E_{\mathrm{steer}} = -0.46271$), ferroptosis defense (\textit{GPX4}, $-0.40511$), or PERK (\textit{EIF2AK3}, $-0.31112$). Reactome enrichment linked drug epistasis to translation elongation, nonsense-mediated decay (NMD), and selenocysteine synthesis ($\mathrm{FDR} \le 1.74 \times 10^{-9}$), while STRING ($\mathrm{PPI}\; p = 0.0$) and \texttt{GSE157587} confirmed clinical remodeling of \textit{TGFBR1}, \textit{SERPINE1}, and \textit{IL6} ($p \le 0.0054$).
+\end{abstract}
+
+\section{Introduction}
+A central challenge in Osteogenesis Imperfecta (OI) is that identical causative variants frequently yield divergent skeletal severity across patients, tissues, and genetic backgrounds \citep{lim2017oi,sait2025modifiers,jovanovic2025variability}. Rather than acting on a neutral homeostatic state, pharmacological and genetic interventions in \textit{COL1A1}-mutant connective tissue encounter an ER-stressed, TGF-$\beta$-primed, and metabolically altered cellular state \citep{farhan2026proteostasis,dichiara2021gse163812,song2022tgfb}. A compound that appears neutral or mildly disruptive in healthy fibroblasts may selectively restore ER proteostasis in mutant collagen-producing cells, whereas ablating an adaptive unfolded protein response (UPR) regulator tolerated in wild-type (WT) tissue may prove synthetically deleterious in OI cells.
+
+Experimental studies support this context dependence: chemical chaperones such as 4-phenylbutyrate mitigate ER enlargement and PERK signaling in OI fibroblasts and \textit{Aga2}$^{+/-}$ mice \citep{besio2019pba,duran2022aga2chop}, yet genetic deletion of \textit{DDIT3} (CHOP) in \textit{Aga2}$^{+/-}$ mice worsens skeletal pathology \citep{duran2022aga2chop}, and \textit{SERPINH1} (HSP47) mutations disrupt IRE1$\alpha$/\textit{XBP1} activation and immune signaling \citep{herbert2024oi10}. Because the open biological foundation model \texttt{CellGemma} (\texttt{google/cellgemma-e4b}) explicitly conditions every perturbation inference on the input transcriptomic baseline (\texttt{Source:}) \citep{cellgemma2026}, it provides a computational approach to quantify paired disease-versus-healthy response tensors ($\Delta\Delta\mathrm{LFC}$) across biological replicates and tissues. In this study, we conditioned \texttt{CellGemma} across individual biological replicates from \texttt{GSE163812} fibroblasts ($4$ WT vs.\ $4$ \textit{425S}) and \texttt{GSE160207} whole blood ($5$ controls vs.\ $7$ OI patients), quantified pairwise \textit{COL1A1}-plus-modifier double-knockdown epistasis, and triangulated candidate hubs against Open Targets, STRING, Reactome, ChEMBL, and the TERCELOI clinical trial (\texttt{GSE157587}) \citep{infante2021terceloi}.
+
+\section{Methods}
+
+\subsection{Replicate-Matched Patient Conditioning across Tissues}
+To incorporate biological replicate variance rather than relying solely on group means, individual sample count profiles from two human OI GEO cohorts were conditioned independently on \texttt{CellGemma} (\texttt{scripts/run\_study3\_epistasis.py}). From \texttt{GSE163812}, individual GFP-control dermal fibroblast replicates (\texttt{WT\_rep1..4}: \texttt{D19-238004}, \texttt{D19-238016}, \texttt{D19-238028}, \texttt{D19-238040}; \texttt{425S\_rep1..4}: \texttt{D19-238010}, \texttt{D19-238022}, \texttt{D19-238034}, \texttt{D19-238046}) \citep{dichiara2021gse163812} were library-size normalized and $\log(1 + x)$-transformed onto the \texttt{tahoe} (\texttt{target\_sum} $= 2,200.0$) and \texttt{rpe1} (\texttt{target\_sum} $= 12,800.0$) decoder gene panels. Eight small molecules spanning distinct mechanistic classes (panobinostat, ISRIB, carbamazepine, bortezomib, bardoxolone methyl, raloxifene, 4-phenylbutyrate, and ceapin-A7; $64$ runs) and four core CRISPR knockdowns (\textit{XBP1}, \textit{COL1A1}, \textit{TGFBR1}, \textit{DDIT3}; $32$ runs) were evaluated deterministically ($T = 0.0$) across all eight individual replicates. Across tissues, individual peripheral whole-blood profiles from \texttt{GSE160207} (\texttt{C-1..C-5} controls vs.\ \texttt{OI-1..OI-7} Types I/III/IV patients) \citep{zhytnik2020gse160207} were mapped onto the \texttt{parse} PBMC cytokine decoder (\texttt{target\_sum} $= 50,000.0$) and stimulated with \textit{TGFB1} and \textit{IL6} formatted via \texttt{kg\_sentences.json} ($24$ runs).
+
+For each perturbation $p$ and gene $g$, the disease-conditioned epistasis tensor was defined as $\Delta\Delta_p(g) = \overline{r}_{p,\mathrm{OI}}(g) - \overline{r}_{p,\mathrm{WT}}(g)$ over the reconstructed Stage~2 residual vectors, with statistical significance assessed via two-sided Welch's $t$-tests across active genes ($|\overline{r}_{\mathrm{OI}}| > 10^{-5}$ or $|\overline{r}_{\mathrm{WT}}| > 10^{-5}$) and corrected by Benjamini--Hochberg FDR. Pathway steering was summarized by a five-module OI Steering Score ($S_{\mathrm{steer}} = 1.5\,\mu_{\mathrm{Folding/ECM}} + 1.0\,\mu_{\mathrm{Osteo/Redox}} - 1.5\,\mu_{\mathrm{TGFb/Fibrosis}} - 1.0\,\mu_{\mathrm{Apop/Inflamm}} - 0.5\,\max(0, -\mu_{\mathrm{Mito}})$), assigning perturbations into four epistatic regimes: OI-Selective Rescue ($S_{\mathrm{OI}} > 0.05$, $\Delta\Delta S > 0.015$), OI Sensitization/Vulnerability ($S_{\mathrm{OI}} < 0$, $\Delta\Delta S_{\mathrm{Apop}} > 0.01$ or deleterious stress loss), Invariant Core Response ($|\Delta\Delta S| \le 0.02$ with $S_{\mathrm{OI}} > 0.05$ or marked TGF-$\beta$ modulation), or Moderate/Mixed Epistasis. Empirical \texttt{GSE163812} $\Delta\Delta\mathrm{LFC}$ for \textit{XBP1s} overexpression in OI versus WT fibroblasts was compared directly against \texttt{CellGemma} \textit{XBP1} knockdown predictions across all $9,959$ shared \texttt{rpe1} genes.
+
+\subsection{Pairwise Double-Knockdown Epistasis Screen}
+To distinguish synthetic genetic buffering from synthetic exacerbation atop the primary \textit{COL1A1} p.G425S OI patient baseline (\texttt{425S\_mean}, \texttt{rpe1} decoder), we simulated 13 single CRISPR knockdowns (\textit{COL1A1} plus 12 candidate second-site modifiers: \textit{TGFBR1}, \textit{SMAD3}, \textit{SERPINE1}, \textit{DDIT3}, \textit{EIF2AK3}, \textit{ERN1}, \textit{XBP1}, \textit{SFRP1}, \textit{HDAC1}, \textit{GPX4}, \textit{IL6}, and \textit{TNFSF11}) alongside all 12 pairwise combinations (\texttt{COL1A1} + Modifier; $25$ runs). Vector-wise genetic epistasis was defined as:
+\begin{equation}
+E_{\mathrm{AB}} = r(\text{COL1A1}+\text{Modifier}) - \big[r(\text{COL1A1}) + r(\text{Modifier})\big],
+\end{equation}
+yielding scalar epistasis $E_{\mathrm{steer}} = S_{\mathrm{steer}}(AB) - [S_{\mathrm{steer}}(A) + S_{\mathrm{steer}}(B)]$, classified as Synthetic Buffering/Rescue ($E_{\mathrm{steer}} > 0.025$), Synthetic Exacerbation/Aggravation ($E_{\mathrm{steer}} < -0.025$), or Near-Additive.
+
+\subsection{Multi-Omic Triangulation}
+Candidate modifiers and causative OI matrix/ER-chaperone genes (\textit{COL1A1}, \textit{COL1A2}, \textit{CRTAP}, \textit{P3H1}, \textit{SERPINH1}, \textit{FKBP10}, \textit{KDELR2}) were queried against Open Targets (\texttt{MONDO\_0019019} association scores, tractability buckets, and safety liabilities), STRING (taxon \texttt{9606}, functional network score $\ge 400$ with 5 high-degree neighborhood nodes), ChEMBL (clinical mechanisms and sub-$\mu$M $\mathrm{IC}_{50} \le 1,000$~nM bioactivities), Reactome overrepresentation analysis ($\mathrm{FDR} < 0.05$ on gene-level $|\Delta\Delta| > 0.15$ drug epistasis signatures), and the pediatric TERCELOI MSC clinical trial (\texttt{GSE157587}, paired 2nd-visit vs.\ basal $\Delta\log_2\mathrm{FC}$) via \texttt{scripts/study3\_triangulation.py}. Network metrics (degree, betweenness centrality, weighted PageRank, and shortest path to \textit{COL1A1}) were computed in \texttt{NetworkX}.
+
+\section{Results}
+
+\subsection{Replicate-Conditioned Drug and Genetic Epistasis in Fibroblasts and Whole Blood}
+Evaluating 120 replicate-level inferences across \texttt{GSE163812} fibroblasts and \texttt{GSE160207} whole blood resolved three distinct disease-conditioned epistasis regimes (Figure~\ref{fig:s3_fig1}A--C; Figure~\ref{fig:s3_fig2}A; Table~\ref{tab:replicate_epistasis}).
+
+Panobinostat and \textit{COL1A1} silencing both exhibited OI-Selective Rescue. Panobinostat achieved more than threefold stronger steering in \textit{425S} OI patient replicates ($S_{\mathrm{OI}} = +0.28033 \pm 0.08093$) than in matched WT fibroblasts ($S_{\mathrm{WT}} = +0.08762 \pm 0.00619$; $\Delta\Delta S = +0.19271$, Welch $t = 4.7489$, $p = 0.01726$), driven by elevated \texttt{Folding\_ECM\_Up} ($+0.040$) and selective \texttt{TGFb\_Fibrosis\_Axis} silencing ($-0.088$). At the individual gene level, $42$ transcripts reached $p < 0.05$ ($34$ at $\mathrm{FDR} < 0.10$; Figure~\ref{fig:s3_fig2}B), led by OI-exclusive repression of \textit{IGFBP5} ($-0.58485$ in OI vs.\ $0.000$ in WT, $\mathrm{FDR} = 5.81 \times 10^{-4}$), \textit{ACTA2} ($-0.424$), and \textit{CLIC4} ($\mathrm{FDR} = 2.43 \times 10^{-5}$), paired with OI-selective induction of the Golgi secretory COPI exchange factor \textit{GBF1} ($+0.18695$, $\mathrm{FDR} = 8.57 \times 10^{-4}$), \textit{H3-3B} ($+0.26372$, $\mathrm{FDR} = 9.96 \times 10^{-4}$), \textit{IGFBP3} ($+0.482$), and \textit{PRDX6} ($+0.342$). Similarly, \textit{COL1A1} knockdown produced a sign-reversing OI-Selective Rescue ($\Delta\Delta S = +0.28990$, $t = 5.0774$, $p = 0.00227$): detrimental in WT fibroblasts ($S_{\mathrm{WT}} = -0.12355 \pm 0.08111$) yet strongly positive in \textit{425S} patient replicates ($S_{\mathrm{OI}} = +0.16635 \pm 0.08038$; $53$ genes at $\mathrm{FDR} < 0.10$), selectively suppressing the Wnt antagonist \textit{DKK1} ($-0.83663$, $\mathrm{FDR} = 2.04 \times 10^{-4}$) and profibrotic \textit{SERPINE1} ($-0.80755$, $\mathrm{FDR} = 6.85 \times 10^{-4}$) while lowering \texttt{TGFb\_Fibrosis\_Axis} by $-0.140$.
+
+By contrast, ISRIB and carbamazepine behaved as Invariant Core Responses across healthy and mutant donor backgrounds. Both ISRIB ($S_{\mathrm{WT}} = +0.05547 \pm 0.01800$, $S_{\mathrm{OI}} = +0.06676 \pm 0.02036$, $\Delta\Delta S = +0.01129$, $p = 0.4383$) and carbamazepine ($S_{\mathrm{WT}} = +0.06372 \pm 0.01303$, $S_{\mathrm{OI}} = +0.05819 \pm 0.01499$, $\Delta\Delta S = -0.00554$, $p = 0.5978$, cosine similarity $0.9316$) maintained reproducible rescue, with ISRIB showing OI-enriched \textit{MYL6} ($+0.61372$, $\mathrm{FDR} = 4.71 \times 10^{-4}$) and \textit{SUCO} ($+0.206$) induction alongside deeper \textit{TIMP1} ($-0.460$) repression. 4-Phenylbutyrate scored slightly negatively in both states ($-0.02053$ WT vs.\ $-0.02917$ OI, $p = 0.0580$), though displaying selective \textit{TIMP3} ($-0.348$) depletion.
+
+Genetic loss of adaptive ER or TGF-$\beta$ regulators selectively sensitized \textit{425S} fibroblasts. Knockdown of \textit{XBP1} shifted from positive in WT ($+0.07347 \pm 0.13961$) to negative in OI ($-0.05920 \pm 0.08323$; $\Delta\Delta S = -0.13267$, elevating \texttt{Apoptotic\_Inflamm\_Axis} by $+0.139$ via \textit{TRIB3} $+0.508$ and \textit{ACTA2} $+0.575$). Across $9,959$ shared \texttt{rpe1} genes, uncentered \textit{XBP1} KD predictions correlated modestly with experimental \texttt{GSE163812} \textit{XBP1s} overexpression in OI ($r = 0.0585$, $p = 5.28 \times 10^{-9}$) while experimental \textit{XBP1s} $\Delta\Delta\mathrm{LFC}$ showed a weak directional trend ($r = 0.0167$, $p = 0.0953$). Knockdown of \textit{TGFBR1} deepened OI vulnerability ($-0.07584 \rightarrow -0.17289$, $\Delta\Delta S = -0.09705$, $p = 0.01399$) by inducing OI-exclusive depletion of osteoprotegerin (\textit{TNFRSF11B}, $-0.87573$ vs.\ $0.000$ in WT, $\mathrm{FDR} = 4.92 \times 10^{-4}$). Across \texttt{GSE160207} whole blood ($n = 5$ controls vs.\ $n = 7$ OI patients), \textit{IL6} stimulation amplified inflammatory suppression in OI blood ($-0.08303 \rightarrow -0.18421$, $\Delta\Delta S = -0.10118$, $p = 0.0917$), inducing \textit{CX3CR1} ($+1.263$) and \textit{CSF3R} ($+0.950$) while repressing \textit{EEF2} ($-1.101$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/s3_fig1_replicate_drug_epistasis.pdf}
+    \caption{Biological-replicate paired WT vs.\ OI \textit{425S} conditioning across drugs, CRISPR knockdowns, and blood cytokines. (A) Replicate mean $\pm$ SD ($n=4$ WT vs.\ $n=4$ \textit{425S}) steering scores across 8 priority drugs. (B) Two-dimensional epistasis plane ($S_{\mathrm{WT}}$ vs.\ $\Delta\Delta S = S_{\mathrm{OI}} - S_{\mathrm{WT}}$) separating OI-Selective Rescue (panobinostat, \textit{COL1A1} KD, bortezomib), Invariant Core Responses (ISRIB, carbamazepine, raloxifene), and OI Sensitization/Vulnerability (\textit{XBP1}, \textit{TGFBR1}, \textit{DDIT3} KDs). (C) Module-level $\Delta\Delta$ residual heatmap spanning all 14 replicate-conditioned perturbations.}
+    \label{fig:s3_fig1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/s3_fig2_cross_tissue_and_gene_dd.pdf}
+    \caption{Cross-tissue patient dispersion and gene-level drug epistasis. (A) Individual donor/replicate steering distributions across \texttt{GSE160207} whole blood (\textit{TGFB1}, \textit{IL6}; $n=5$ Ctrl vs.\ $n=7$ OI) and \texttt{GSE163812} fibroblasts (\textit{XBP1}, \textit{TGFBR1}, \textit{DDIT3} KDs; $n=4$ WT vs.\ $n=4$ \textit{425S}). (B) Volcano plot of replicate-level gene epistasis ($\Delta\Delta_{\mathrm{residual}} = \mathrm{OI} - \mathrm{WT}$ vs.\ $-\log_{10} p$) across 8 drugs, showing OI-exclusive suppression of \textit{IGFBP5} and \textit{CLIC4} alongside induction of \textit{GBF1} and \textit{H3-3B} under panobinostat.}
+    \label{fig:s3_fig2}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Replicate-level WT vs.\ OI conditioning summary across \texttt{GSE163812} fibroblasts ($n = 4$ vs.\ $4$) and \texttt{GSE160207} whole blood ($n = 5$ vs.\ $7$).}
+\label{tab:replicate_epistasis}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{@{}llrrrrrrrl@{}}
+\toprule
+\textbf{Cohort / Decoder} & \textbf{Perturbation} & \textbf{$S_{\mathrm{WT}}$ (SD)} & \textbf{$S_{\mathrm{OI}}$ (SD)} & \textbf{$\Delta\Delta S$} & \textbf{Welch $p$} & \textbf{$n_{\mathrm{FDR}<0.1}$} & \textbf{Cosine} & \textbf{Epistatic Regime} \\
+\midrule
+Fibroblast (\texttt{tahoe}) & Panobinostat & $+0.08762$ ($0.00619$) & $+0.28033$ ($0.08093$) & $+0.19271$ & $0.01726$ & $34$ & $0.7422$ & OI-Selective Rescue \\
+Fibroblast (\texttt{tahoe}) & Bortezomib & $+0.09706$ ($0.00359$) & $+0.13866$ ($0.05386$) & $+0.04160$ & $0.22015$ & $10$ & $0.9287$ & OI-Selective Rescue \\
+Fibroblast (\texttt{tahoe}) & ISRIB & $+0.05547$ ($0.01800$) & $+0.06676$ ($0.02036$) & $+0.01129$ & $0.43833$ & $5$ & $0.6074$ & Invariant Core Response \\
+Fibroblast (\texttt{tahoe}) & Carbamazepine & $+0.06372$ ($0.01303$) & $+0.05819$ ($0.01499$) & $-0.00554$ & $0.59784$ & $2$ & $0.9316$ & Invariant Core Response \\
+Fibroblast (\texttt{tahoe}) & Ceapin-A7 & $-0.00833$ ($0.02790$) & $+0.02041$ ($0.01506$) & $+0.02874$ & $0.13452$ & $2$ & $0.6967$ & Moderate / Mixed Epistasis \\
+Fibroblast (\texttt{tahoe}) & Raloxifene & $+0.00235$ ($0.01409$) & $+0.00224$ ($0.05224$) & $-0.00011$ & $0.99691$ & $8$ & $0.5770$ & Invariant Core Response \\
+Fibroblast (\texttt{tahoe}) & 4-Phenylbutyrate & $-0.02053$ ($0.00480$) & $-0.02917$ ($0.00557$) & $-0.00864$ & $0.05796$ & $1$ & $0.9441$ & Moderate / Mixed Epistasis \\
+Fibroblast (\texttt{tahoe}) & Bardoxolone methyl & $-0.07700$ ($0.00215$) & $-0.06238$ ($0.01198$) & $+0.01462$ & $0.09038$ & $3$ & $0.8062$ & Moderate / Mixed Epistasis \\
+\midrule
+Fibroblast (\texttt{rpe1}) & \textit{COL1A1} KD & $-0.12355$ ($0.08111$) & $+0.16635$ ($0.08038$) & $+0.28990$ & $0.00227$ & $53$ & $0.1804$ & OI-Selective Rescue \\
+Fibroblast (\texttt{rpe1}) & \textit{XBP1} KD & $+0.07347$ ($0.13961$) & $-0.05920$ ($0.08323$) & $-0.13267$ & $0.16476$ & $0$ & $0.6403$ & OI Sensitization / Vulnerability \\
+Fibroblast (\texttt{rpe1}) & \textit{TGFBR1} KD & $-0.07584$ ($0.03609$) & $-0.17289$ ($0.04282$) & $-0.09705$ & $0.01399$ & $5$ & $0.8364$ & OI Sensitization / Vulnerability \\
+Fibroblast (\texttt{rpe1}) & \textit{DDIT3} KD & $-0.13345$ ($0.08255$) & $-0.14029$ ($0.02853$) & $-0.00684$ & $0.88366$ & $0$ & $0.6923$ & OI Sensitization / Vulnerability \\
+\midrule
+Whole Blood (\texttt{parse}) & \textit{TGFB1} cytokine & $-0.15848$ ($0.09405$) & $-0.11187$ ($0.10879$) & $+0.04661$ & $0.44741$ & $0$ & $0.7435$ & Moderate / Mixed Epistasis \\
+Whole Blood (\texttt{parse}) & \textit{IL6} cytokine & $-0.08303$ ($0.08020$) & $-0.18421$ ($0.10753$) & $-0.10118$ & $0.09170$ & $0$ & $0.8185$ & Moderate / Mixed Epistasis \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Pairwise \textit{COL1A1} + Modifier Epistasis Reveals Buffering vs.\ Essential Stress Hubs}
+Conditioned directly on the \textit{425S} OI patient fibroblast mean (single \textit{COL1A1} KD $S_{\mathrm{COL1A1}} = +0.31065$), pairwise double-knockdown epistasis partitioned the 12 second-site modifiers into two Synthetic Buffering/Rescue partners versus ten Synthetic Exacerbation/Aggravation vulnerabilities (Figure~\ref{fig:s3_fig3}A--B; Table~\ref{tab:epistasis_screen}).
+
+Pairing \textit{COL1A1} knockdown with \textit{DDIT3} (CHOP) ablation produced positive Synthetic Buffering/Rescue ($E_{\mathrm{steer}} = +0.12833$; $S_{\mathrm{obs}} = +0.24002$ vs.\ additive expectation $+0.11169$), resolving the inflammatory apoptosis burst ($E_{\mathrm{Apop}} = -0.14700$). Because silencing \textit{COL1A1} attenuates upstream mutant procollagen misfolding, \textit{DDIT3} loss no longer provokes compensatory \textit{CXCL8}/\textit{IL1B} inflammation, aligning with observations in \textit{Aga2}$^{+/-}$ mice that CHOP reduction follows resolved ER stress rather than rescuing pathology independently \citep{duran2022aga2chop}. Similarly, \textit{COL1A1+TGFBR1} exhibited positive buffering ($E_{\mathrm{steer}} = +0.07852$; $S_{\mathrm{obs}} = +0.19854$ vs.\ $+0.12002$), restoring the \textit{TNFRSF11B} loss caused by \textit{TGFBR1} KD alone (epistatic restoration $+0.887$) and suppressing \texttt{TGFb\_Fibrosis\_Axis} ($E_{\mathrm{TGF}\beta} = -0.05516$).
+
+Conversely, co-silencing core adaptive ER-stress sensors or glutathione peroxidase ferroptosis defense alongside \textit{COL1A1} shifted signaling into Synthetic Exacerbation. Deleting IRE1$\alpha$ (\textit{ERN1}, $E_{\mathrm{steer}} = -0.46271$, $S_{\mathrm{obs}} = -0.11772$), \textit{GPX4} ($-0.40511$, $E_{\mathrm{Apop}} = +0.21587$), \textit{TNFSF11} ($-0.39138$), \textit{SMAD3} ($-0.32643$), PERK (\textit{EIF2AK3}, $-0.31112$, $E_{\mathrm{Apop}} = +0.13047$), \textit{IL6} ($-0.24055$), \textit{XBP1} ($-0.19277$), or \textit{HDAC1} ($-0.17793$) consistently re-elevated TGF-$\beta$/fibrosis ($E_{\mathrm{TGF}\beta} = +0.081$ to $+0.244$) and reactivated profibrotic \textit{POSTN} ($+0.878$) and Wnt-inhibitory \textit{DKK1} ($+0.841$ to $+1.692$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/s3_fig3_genetic_epistasis_screen.pdf}
+    \caption{Pairwise \textit{COL1A1} + Modifier double-knockdown epistasis screen on the OI \textit{425S} patient state (\texttt{rpe1} decoder). (A) Ranked non-additive epistasis scores ($E_{\mathrm{steer}}$) across 12 candidate second-site modifiers, separating \textit{DDIT3} and \textit{TGFBR1} synthetic buffering from exacerbation across UPR sensors (\textit{ERN1}, \textit{EIF2AK3}, \textit{XBP1}) and redox control (\textit{GPX4}). (B) Heatmap of single-modifier steering, observed double-knockdown steering, composite epistasis, and module-level deviations.}
+    \label{fig:s3_fig3}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Pairwise \textit{COL1A1} + Modifier double-knockdown epistasis screen on the OI \textit{425S} patient fibroblast baseline ($S_{\mathrm{COL1A1}} = +0.31065$; $S_{\mathrm{exp}} = S_{\mathrm{COL1A1}} + S_{\mathrm{Mod}}$).}
+\label{tab:epistasis_screen}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{@{}lrrrrrrrl@{}}
+\toprule
+\textbf{Modifier} & \textbf{$S_{\mathrm{Mod}}$} & \textbf{$S_{\mathrm{exp}}$} & \textbf{$S_{\mathrm{obs}}$} & \textbf{$E_{\mathrm{steer}}$} & \textbf{$E_{\mathrm{Fold/ECM}}$} & \textbf{$E_{\mathrm{TGF}\beta}$} & \textbf{$E_{\mathrm{Apop}}$} & \textbf{Epistatic Interaction Class} \\
+\midrule
+\textit{DDIT3} & $-0.19895$ & $+0.11169$ & $+0.24002$ & $+0.12833$ & $+0.00637$ & $+0.06466$ & $-0.14700$ & Synthetic Buffering / Rescue \\
+\textit{TGFBR1} & $-0.19063$ & $+0.12002$ & $+0.19854$ & $+0.07852$ & $-0.02484$ & $-0.05516$ & $+0.06563$ & Synthetic Buffering / Rescue \\
+\textit{SFRP1} & $-0.08176$ & $+0.22888$ & $+0.16831$ & $-0.06057$ & $-0.02484$ & $-0.00659$ & $-0.01613$ & Synthetic Exacerbation / Aggravation \\
+\textit{SERPINE1} & $+0.03136$ & $+0.34201$ & $+0.22269$ & $-0.11932$ & $+0.03289$ & $+0.09802$ & $+0.04398$ & Synthetic Exacerbation / Aggravation \\
+\textit{HDAC1} & $-0.06378$ & $+0.24687$ & $+0.06894$ & $-0.17793$ & $+0.03322$ & $+0.08109$ & $+0.06563$ & Synthetic Exacerbation / Aggravation \\
+\textit{XBP1} & $-0.08866$ & $+0.22198$ & $+0.02921$ & $-0.19277$ & $-0.05782$ & $+0.13895$ & $-0.05913$ & Synthetic Exacerbation / Aggravation \\
+\textit{IL6} & $-0.17429$ & $+0.13636$ & $-0.10419$ & $-0.24055$ & $+0.02219$ & $+0.20776$ & $-0.06172$ & Synthetic Exacerbation / Aggravation \\
+\textit{EIF2AK3} & $+0.02600$ & $+0.33664$ & $+0.02552$ & $-0.31112$ & $+0.05845$ & $+0.19228$ & $+0.13047$ & Synthetic Exacerbation / Aggravation \\
+\textit{SMAD3} & $-0.00433$ & $+0.30631$ & $-0.02012$ & $-0.32643$ & $-0.02484$ & $+0.13850$ & $+0.06563$ & Synthetic Exacerbation / Aggravation \\
+\textit{TNFSF11} & $+0.19265$ & $+0.50330$ & $+0.11191$ & $-0.39138$ & $-0.05184$ & $+0.14377$ & $+0.06563$ & Synthetic Exacerbation / Aggravation \\
+\textit{GPX4} & $0.00000$ & $+0.31065$ & $-0.09446$ & $-0.40511$ & $-0.02484$ & $+0.13850$ & $+0.21587$ & Synthetic Exacerbation / Aggravation \\
+\textit{ERN1} & $+0.03434$ & $+0.34499$ & $-0.11772$ & $-0.46271$ & $-0.02484$ & $+0.24363$ & $+0.06563$ & Synthetic Exacerbation / Aggravation \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Multi-Omic Triangulation Across STRING, Reactome, ChEMBL, and TERCELOI}
+Integrating \texttt{CellGemma} epistatic profiles with external multi-omic resources mapped candidate modifiers directly onto human OI network architecture (Figure~\ref{fig:s3_fig4}A--B; Table~\ref{tab:triangulation}). Human STRING protein--protein interaction assembly across the 20 causative OI and modifier nodes formed a cohesive module ($59$ edges vs.\ $12$ expected; average degree $5.9$; clustering coefficient $0.737$; $\mathrm{PPI}\; p = 0.0$). Expanding by five neighborhood interactors recovered the recessive OI transcription factor \textit{CREB3L1} alongside \textit{ATF6B} and \textit{IFITM5}. Shortest-path mapping connected \textit{TGFBR1}, \textit{SMAD3}, \textit{SERPINE1}, \textit{IL6}, and \textit{TNFSF11} directly to \textit{COL1A1} (distance $1$), while \textit{IL6} ($\mathrm{PageRank} = 0.0570$, $\mathrm{betweenness} = 0.1462$), \textit{DDIT3} ($0.0465$), \textit{SMAD3} ($0.0435$), and \textit{XBP1} ($0.0422$) occupied central network positions.
+
+Open Targets (\texttt{MONDO\_0019019}) genetic evidence concentrated on causal matrix genes (\textit{COL1A1} $= 0.9052$), whereas ChEMBL tractability profiling identified $11/12$ modifiers as small-molecule tractable---\textit{TGFBR1} and \textit{SERPINE1} with Phase~2 candidates \texttt{CHEMBL2364611} (galunisertib) and \texttt{CHEMBL325424}, \textit{HDAC1} with approved \texttt{CHEMBL98} (vorinostat), \textit{ERN1} (\texttt{CHEMBL3265261}, $\mathrm{IC}_{50} = 111.0$~nM), \textit{GPX4} (\texttt{CHEMBL5422297}, $\mathrm{IC}_{50} = 120.0$~nM), and \textit{EIF2AK3} (\texttt{CHEMBL1667910}, $\mathrm{IC}_{50} = 4.1$~nM)---and two with approved biologics (\textit{IL6} and \textit{TNFSF11}). Evaluation of the \texttt{GSE157587} pediatric TERCELOI MSC trial \citep{infante2021terceloi} confirmed \textit{in vivo} transcriptional remodeling for \textit{SERPINE1} ($\Delta\log_2\mathrm{FC} = -0.272$, $p = 0.0013$), \textit{IL6} ($-0.184$, $p = 0.0054$), and \textit{TGFBR1} ($+0.177$, $p = 0.0011$), alongside nominal shifts in \textit{XBP1} ($p = 0.0598$) and \textit{TNFSF11} ($p = 0.0714$). Reactome overrepresentation analysis of OI-enriched ($\Delta\Delta > 0.15$) and OI-depleted ($\Delta\Delta < -0.15$) drug epistasis signatures recovered $20$ and $137$ pathways ($\mathrm{FDR} < 0.05$), converging on \textit{Peptide chain elongation} (\texttt{R-HSA-156902}, $\mathrm{FDR} = 5.26 \times 10^{-10}$), \textit{Nonsense Mediated Decay (NMD)} (\texttt{R-HSA-975956}, $\mathrm{FDR} = 5.26 \times 10^{-10}$), \textit{Response of EIF2AK4 (GCN2) to amino acid deficiency} (\texttt{R-HSA-9633012}, $\mathrm{FDR} = 6.27 \times 10^{-3}$), and \textit{Selenocysteine synthesis} (\texttt{R-HSA-2408557}, $\mathrm{FDR} = 1.74 \times 10^{-9}$), linking procollagen translation load, ISR sensing, and \textit{GPX4} selenoprotein protection.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/s3_fig4_multiomic_triangulation.pdf}
+    \caption{Multi-omic triangulation across human STRING PPI topology, clinical \texttt{TERCELOI} remodeling, and \texttt{CellGemma} genetic epistasis. (A) STRING functional network ($20$ OI seed proteins + $5$ added neighbors, $\mathrm{PPI}\; p = 0.0$) showing \textit{CREB3L1}, \textit{ATF4}, and \textit{IL6} bridging the causative collagen/prolyl-hydroxylation cluster and UPR/TGF-$\beta$ modifiers; nodes are scaled by weighted PageRank. (B) Modifier STRING PageRank vs.\ \texttt{GSE157587} pediatric MSC clinical trial remodeling ($\Delta\log_2\mathrm{FC}$, $* p < 0.05$), colored by \textit{COL1A1}+Modifier epistasis ($E_{\mathrm{steer}}$) and sized by small-molecule tractability.}
+    \label{fig:s3_fig4}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Multi-omic triangulation of the 12 OI modifiers and causative \textit{COL1A1} anchor across Open Targets (\texttt{MONDO\_0019019}), STRING, \texttt{CellGemma} genetic epistasis ($E_{\mathrm{steer}}$), \texttt{GSE163812}, \texttt{GSE157587} TERCELOI remodeling, and ChEMBL modulators.}
+\label{tab:triangulation}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+\textbf{Gene} & \textbf{Degree / PR} & \textbf{Dist.\ \textit{COL1A1}} & \textbf{$E_{\mathrm{steer}}$} & \textbf{OI / \textit{XBP1s} LFC} & \textbf{TERCELOI ($p$)} & \textbf{Safety} & \textbf{ChEMBL Top Modulator / Tractability} \\
+\midrule
+\textit{DDIT3} & $8$ / $0.0465$ & $2$ & $+0.12833$ & $+0.073$ / $+3.190$ & $+0.052$ ($0.2767$) & $1$ & Undrugged TF (no OT SM bucket) \\
+\textit{TGFBR1} & $5$ / $0.0262$ & $1$ & $+0.07852$ & $+1.847$ / $-2.376$ & $+0.177$ ($0.0011$) & $0$ & \texttt{CHEMBL2364611} (Phase 2 galunisertib; SM Ph2) \\
+\textit{SFRP1} & $1$ / $0.0133$ & $2$ & $-0.06057$ & $+5.568$ / $-2.337$ & $-0.062$ ($0.1006$) & $0$ & High-Quality Ligand (SM) \\
+\textit{SERPINE1} & $6$ / $0.0317$ & $1$ & $-0.11932$ & $+1.161$ / $-3.014$ & $-0.272$ ($0.0013$) & $2$ & \texttt{CHEMBL325424} (Phase 2 PAI-1i; SM Ph2) \\
+\textit{HDAC1} & $6$ / $0.0293$ & $2$ & $-0.17793$ & $+0.349$ / $-0.161$ & $-0.022$ ($0.3254$) & $5$ & \texttt{CHEMBL98} (Phase 4 vorinostat; SM Appr.) \\
+\textit{XBP1} & $7$ / $0.0422$ & $2$ & $-0.19277$ & $+0.425$ / $+1.705$ & $+0.016$ ($0.0598$) & $4$ & High-Quality Ligand (SM) \\
+\textit{IL6} & $13$ / $0.0570$ & $1$ & $-0.24055$ & $+2.566$ / $+1.392$ & $-0.184$ ($0.0054$) & $3$ & Approved Biologic (AB) / Med-Quality SM \\
+\textit{EIF2AK3} & $7$ / $0.0390$ & $2$ & $-0.31112$ & $+0.409$ / $+1.423$ & $+0.041$ ($0.0826$) & $0$ & \texttt{CHEMBL1667910} ($\mathrm{IC}_{50} = 4.1$~nM) \\
+\textit{SMAD3} & $8$ / $0.0435$ & $1$ & $-0.32643$ & $+1.072$ / $-1.170$ & $-0.083$ ($0.2148$) & $0$ & High-Quality Ligand / Med Pocket (SM) \\
+\textit{TNFSF11} & $7$ / $0.0373$ & $1$ & $-0.39138$ & --- / --- & $-0.006$ ($0.0714$) & $0$ & Approved Biologic (AB; denosumab class) \\
+\textit{GPX4} & $2$ / $0.0119$ & $2$ & $-0.40511$ & $-0.318$ / $-0.623$ & $+0.007$ ($0.9068$) & $0$ & \texttt{CHEMBL5422297} ($\mathrm{IC}_{50} = 120.0$~nM) \\
+\textit{ERN1} & $7$ / $0.0384$ & $2$ & $-0.46271$ & $+1.040$ / $+0.205$ & $+0.042$ ($0.2984$) & $0$ & \texttt{CHEMBL3265261} ($\mathrm{IC}_{50} = 111.0$~nM) \\
+\midrule
+\textit{COL1A1} (anchor) & $14$ / $0.0664$ & $0$ & --- & $+0.370$ / $+0.068$ & $-0.007$ ($0.8961$) & $1$ & Causal OI Locus (OT $= 0.9052$) \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{Discussion}
+Conditioning \texttt{CellGemma} across individual biological replicates and distinct human OI tissues identifies state-dependent epistasis that is obscured in unconditioned or single-baseline screens. Panobinostat and selective \textit{COL1A1} silencing both acted as OI-Selective Rescuers, suppressing patient-elevated \textit{IGFBP5}, \textit{DKK1}, and \textit{SERPINE1} while inducing secretory trafficking (\textit{GBF1}) specifically in \textit{425S} fibroblasts with minimal perturbation of WT cells. In contrast, ISRIB and carbamazepine exhibited Invariant Core Responses across healthy and mutant donor backgrounds, indicating broad cellular tolerability alongside reduced mutation-specific amplification.
+
+The pairwise genetic epistasis matrix further contextualizes two paradoxes in OI biology. Ablating \textit{DDIT3} (CHOP) or \textit{TGFBR1} alone in ER-stressed OI cells induced inflammatory or \textit{TNFRSF11B} (osteoprotegerin) collapse, yet co-silencing mutant \textit{COL1A1} synthetically buffered both liabilities ($E_{\mathrm{steer}} = +0.12833$ and $+0.07852$), consistent with \textit{in vivo} \textit{Aga2}$^{+/-}$ CHOP genetics \citep{duran2022aga2chop}. Conversely, IRE1$\alpha$ (\textit{ERN1}), PERK (\textit{EIF2AK3}), and \textit{GPX4} functioned as protective compensatory hubs whose co-deletion precipitated \textit{POSTN}/\textit{DKK1} exacerbation, reinforced by Reactome enrichment of translation quality control and selenocysteine pathways ($\mathrm{FDR} \le 1.74 \times 10^{-9}$). Clinically, \textit{SERPINE1}, \textit{IL6}, and \textit{TGFBR1} occupy central STRING hubs and undergo significant \textit{in vivo} modulation in the TERCELOI pediatric trial \citep{infante2021terceloi}, impacting prioritization of allele-specific silencing strategies and TGF-$\beta$/UPR co-targeting.
+
+Within the scope of this computational analysis, cross-decoder projections (\texttt{tahoe}, \texttt{rpe1}, and \texttt{parse}) derive from cancer cell-line and PBMC training distributions despite donor-level conditioning on primary \texttt{GSE163812} and \texttt{GSE160207} transcriptomes, and pairwise double-knockdown epistasis was evaluated atop \textit{425S\_mean} under deterministic decoding ($T = 0.0$). Immediate experimental next steps should assess allele-selective \textit{COL1A1} silencing (siRNA or antisense oligonucleotides) combined with panobinostat, ISRIB, or selective preservation of \textit{ERN1} and \textit{GPX4} in patient-derived OI osteoblasts to establish functional bone matrix and viability outcomes.
+
+\section*{Data Availability and Acknowledgments}
+All scripts, replicate metrics, cached residual tensors, network files, and manuscript sources are archived in the accompanying repository. Patient transcriptomes originate from NCBI GEO accessions \texttt{GSE163812}, \texttt{GSE160207}, and \texttt{GSE157587}. Target, network, pathway, chemical bioactivity, and literature metadata incorporate data from Open Targets (\url{https://platform-docs.opentargets.org/licence}), STRING (\url{https://string-db.org/cgi/access}), Reactome (\url{https://reactome.org/cite}), ChEMBL (\url{https://www.ebi.ac.uk/chembl/}), PubChem, and PubMed (\url{https://pubmed.ncbi.nlm.nih.gov/}). Local inference used \texttt{google/cellgemma-e4b} (Apache~2.0) on Apple Silicon MPS.
+
+\bibliographystyle{unsrtnat}
+\bibliography{study3_references}
+
+\end{document}

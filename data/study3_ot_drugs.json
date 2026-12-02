@@ -1,0 +1,164 @@
+{
+  "disease": {
+    "id": "MONDO_0019019",
+    "name": "osteogenesis imperfecta",
+    "drugAndClinicalCandidates": {
+      "count": 17,
+      "rows": [
+        {
+          "maxClinicalStage": "PHASE_3",
+          "drug": {
+            "id": "CHEMBL1237023",
+            "name": "DENOSUMAB",
+            "drugType": "Antibody",
+            "maximumClinicalStage": "APPROVAL"
+          }
+        },
+        {
+          "maxClinicalStage": "APPROVAL",
+          "drug": {
+            "id": "CHEMBL525610",
+            "name": "TERIPARATIDE",
+            "drugType": "Protein",
+            "maximumClinicalStage": "APPROVAL"
+          }
+        },
+        {
+          "maxClinicalStage": "PHASE_3",
+          "drug": {
+            "id": "CHEMBL1200496",
+            "name": "CALCIUM",
+            "drugType": "Small molecule",
+            "maximumClinicalStage": "APPROVAL"
+          }
+        },
+        {
+          "maxClinicalStage": "PHASE_3",
+          "drug": {
+            "id": "CHEMBL923",
+            "name": "RISEDRONIC ACID",
+            "drugType": "Small molecule",
+            "maximumClinicalStage": "APPROVAL"
+          }
+        },
+        {
+          "maxClinicalStage": "PHASE_3",
+          "drug": {
+            "id": "CHEMBL4297918",
+            "name": "SETRUSUMAB",
+            "drugType": "Antibody",
+            "maximumClinicalStage": "PHASE_3"
+          }
+        },
+        {
+          "maxClinicalStage": "UNKNOWN",
+          "drug": {
+            "id": "CHEMBL877",
+            "name": "TRANEXAMIC ACID",
+            "drugType": "Small molecule",
+            "maximumClinicalStage": "APPROVAL"
+          }
+        },
+        {
+          "maxClinicalStage": "PHASE_1",
+          "drug": {
+            "id": "CHEMBL820",
+            "name": "BUSULFAN",
+            "drugType": "Small molecule",
+            "maximumClinicalStage": "APPROVAL"
+          }
+        },
+        {
+          "maxClinicalStage": "PHASE_3",
+          "drug": {
+            "id": "CHEMBL2107874",
+            "name": "ROMOSOZUMAB",
+            "drugType": "Antibody",
+            "maximumClinicalStage": "APPROVAL"
+          }
+        },
+        {
+          "maxClinicalStage": "PHASE_3",
+          "drug": {
+            "id": "CHEMBL180570",
+            "name": "MEDRONIC ACID",
+            "drugType": "Small molecule",
+            "maximumClinicalStage": "PHASE_3"
+          }
+        },
+        {
+          "maxClinicalStage": "PHASE_3",
+          "drug": {
+            "id": "CHEMBL1536",
+            "name": "ERGOCALCIFEROL",
+            "drugType": "Small molecule",
+            "maximumClinicalStage": "APPROVAL"
+          }
+        },
+        {
+          "maxClinicalStage": "PHASE_3",
+          "drug": {
+            "id": "CHEMBL1201621",
+            "name": "SOMATROPIN",
+            "drugType": "Protein",
+            "maximumClinicalStage": "APPROVAL"
+          }
+        },
+        {
+          "maxClinicalStage": "PHASE_1",
+          "drug": {
+            "id": "CHEMBL1743022",
+            "name": "FRESOLIMUMAB",
+            "drugType": "Antibody",
+            "maximumClinicalStage": "PHASE_2"
+          }
+        },
+        {
+          "maxClinicalStage": "PHASE_1",
+          "drug": {
+            "id": "CHEMBL160",
+            "name": "CYCLOSPORINE",
+            "drugType": "Protein",
+            "maximumClinicalStage": "APPROVAL"
+          }
+        },
+        {
+          "maxClinicalStage": "PHASE_1",
+          "drug": {
+            "id": "CHEMBL1200796",
+            "name": "CYCLOPHOSPHAMIDE",
+            "drugType": "Small molecule",
+            "maximumClinicalStage": "APPROVAL"
+          }
+        },
+        {
+          "maxClinicalStage": "PHASE_3",
+          "drug": {
+            "id": "CHEMBL834",
+            "name": "PAMIDRONIC ACID",
+            "drugType": "Small molecule",
+            "maximumClinicalStage": "APPROVAL"
+          }
+        },
+        {
+          "maxClinicalStage": "PHASE_1",
+          "drug": {
+            "id": "CHEMBL4298099",
+            "name": "SAR-439459",
+            "drugType": "Unknown",
+            "maximumClinicalStage": "PHASE_1_2"
+          }
+        },
+        {
+          "maxClinicalStage": "PHASE_3",
+          "drug": {
+            "id": "CHEMBL4303669",
+            "name": "ZOLEDRONIC ACID",
+            "drugType": "Small molecule",
+            "maximumClinicalStage": "APPROVAL"
+          }
+        }
+      ]
+    }
+  }
+}

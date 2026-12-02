@@ -1,0 +1,186 @@
+{
+  "disease": {
+    "id": "MONDO_0019019",
+    "name": "osteogenesis imperfecta",
+    "associatedTargets": {
+      "count": 6106,
+      "rows": [
+        {
+          "target": {
+            "id": "ENSG00000108821",
+            "approvedSymbol": "COL1A1"
+          },
+          "score": 0.9052220598086038
+        },
+        {
+          "target": {
+            "id": "ENSG00000164692",
+            "approvedSymbol": "COL1A2"
+          },
+          "score": 0.8917371835593393
+        },
+        {
+          "target": {
+            "id": "ENSG00000162337",
+            "approvedSymbol": "LRP5"
+          },
+          "score": 0.8747635362856072
+        },
+        {
+          "target": {
+            "id": "ENSG00000111424",
+            "approvedSymbol": "VDR"
+          },
+          "score": 0.8653991088037462
+        },
+        {
+          "target": {
+            "id": "ENSG00000102174",
+            "approvedSymbol": "PHEX"
+          },
+          "score": 0.8630458425080728
+        },
+        {
+          "target": {
+            "id": "ENSG00000111012",
+            "approvedSymbol": "CYP27B1"
+          },
+          "score": 0.8621174762411161
+        },
+        {
+          "target": {
+            "id": "ENSG00000118972",
+            "approvedSymbol": "FGF23"
+          },
+          "score": 0.8310894986605579
+        },
+        {
+          "target": {
+            "id": "ENSG00000183010",
+            "approvedSymbol": "PYCR1"
+          },
+          "score": 0.828030493202873
+        },
+        {
+          "target": {
+            "id": "ENSG00000198569",
+            "approvedSymbol": "SLC34A3"
+          },
+          "score": 0.8191561975798354
+        },
+        {
+          "target": {
+            "id": "ENSG00000171714",
+            "approvedSymbol": "ANO5"
+          },
+          "score": 0.8190674771804127
+        },
+        {
+          "target": {
+            "id": "ENSG00000185344",
+            "approvedSymbol": "ATP6V0A2"
+          },
+          "score": 0.8183767386212217
+        },
+        {
+          "target": {
+            "id": "ENSG00000125084",
+            "approvedSymbol": "WNT1"
+          },
+          "score": 0.8171610895205259
+        },
+        {
+          "target": {
+            "id": "ENSG00000148606",
+            "approvedSymbol": "POLR3A"
+          },
+          "score": 0.8102105664727863
+        },
+        {
+          "target": {
+            "id": "ENSG00000117385",
+            "approvedSymbol": "P3H1"
+          },
+          "score": 0.7956119384749535
+        },
+        {
+          "target": {
+            "id": "ENSG00000120370",
+            "approvedSymbol": "GORAB"
+          },
+          "score": 0.7935641371128068
+        },
+        {
+          "target": {
+            "id": "ENSG00000151779",
+            "approvedSymbol": "NBAS"
+          },
+          "score": 0.7935023155961176
+        },
+        {
+          "target": {
+            "id": "ENSG00000197594",
+            "approvedSymbol": "ENPP1"
+          },
+          "score": 0.788971240954899
+        },
+        {
+          "target": {
+            "id": "ENSG00000131183",
+            "approvedSymbol": "SLC34A1"
+          },
+          "score": 0.7839122336953465
+        },
+        {
+          "target": {
+            "id": "ENSG00000171365",
+            "approvedSymbol": "CLCN5"
+          },
+          "score": 0.7835852046680494
+        },
+        {
+          "target": {
+            "id": "ENSG00000115267",
+            "approvedSymbol": "IFIH1"
+          },
+          "score": 0.7794532122097566
+        },
+        {
+          "target": {
+            "id": "ENSG00000149257",
+            "approvedSymbol": "SERPINH1"
+          },
+          "score": 0.7687631615003557
+        },
+        {
+          "target": {
+            "id": "ENSG00000132386",
+            "approvedSymbol": "SERPINF1"
+          },
+          "score": 0.7686367028641986
+        },
+        {
+          "target": {
+            "id": "ENSG00000170275",
+            "approvedSymbol": "CRTAP"
+          },
+          "score": 0.7673522180387758
+        },
+        {
+          "target": {
+            "id": "ENSG00000136240",
+            "approvedSymbol": "KDELR2"
+          },
+          "score": 0.7661334507151656
+        },
+        {
+          "target": {
+            "id": "ENSG00000015532",
+            "approvedSymbol": "XYLT2"
+          },
+          "score": 0.7631217730168447
+        }
+      ]
+    }
+  }
+}

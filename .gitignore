@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/_tmp_pubchem/
+.licenses/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.zip

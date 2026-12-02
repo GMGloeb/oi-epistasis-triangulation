@@ -1,0 +1,14 @@
+gene,ot_oi_score,ot_safety_liabilities,sm_tractable,ab_approved,string_degree,string_betweenness,string_pagerank,shortest_path_col1a1,epistasis_steer,epistasis_class,gse163812_oi_lfc,gse163812_xbp1s_lfc,terceloi_lfc,terceloi_pval,chembl_top_modulator
+DDIT3,0.0,1,False,False,8,0.0316,0.0465,2,0.12833,Synthetic Buffering / Rescue,0.073,3.19,0.052,0.2767,
+TGFBR1,0.0,0,True,False,5,0.0,0.0262,1,0.07852,Synthetic Buffering / Rescue,1.847,-2.376,0.177,0.0011,CHEMBL2364611 (Phase 2: TGF-beta receptor type I inhibitor)
+SFRP1,0.0,0,True,False,1,0.0,0.0133,2,-0.06057,Synthetic Exacerbation / Aggravation,5.568,-2.337,-0.062,0.1006,
+SERPINE1,0.0,2,True,False,6,0.0,0.0317,1,-0.11932,Synthetic Exacerbation / Aggravation,1.161,-3.014,-0.272,0.0013,CHEMBL325424 (Phase 2: Plasminogen activator inhibitor-1 inhibitor)
+HDAC1,0.0,5,True,False,6,0.0198,0.0293,2,-0.17793,Synthetic Exacerbation / Aggravation,0.349,-0.161,-0.022,0.3254,CHEMBL98 (Phase 4: Histone deacetylase 1 inhibitor)
+XBP1,0.0,4,True,False,7,0.0079,0.0422,2,-0.19277,Synthetic Exacerbation / Aggravation,0.425,1.705,0.016,0.0598,
+IL6,0.0,3,True,True,13,0.1462,0.057,1,-0.24055,Synthetic Exacerbation / Aggravation,2.566,1.392,-0.184,0.0054,
+EIF2AK3,0.0,0,True,False,7,0.0158,0.039,2,-0.31112,Synthetic Exacerbation / Aggravation,0.409,1.423,0.041,0.0826,"CHEMBL585927 (tool, IC50=1000.0 nM)"
+SMAD3,0.0,0,True,False,8,0.0474,0.0435,1,-0.32643,Synthetic Exacerbation / Aggravation,1.072,-1.17,-0.083,0.2148,
+TNFSF11,0.0,0,True,True,7,0.087,0.0373,1,-0.39138,Synthetic Exacerbation / Aggravation,,,-0.006,0.0714,
+GPX4,0.0,0,True,False,2,0.0,0.0119,2,-0.40511,Synthetic Exacerbation / Aggravation,-0.318,-0.623,0.007,0.9068,"CHEMBL5422297 (tool, IC50=120.0 nM)"
+ERN1,0.0,0,True,False,7,0.0119,0.0384,2,-0.46271,Synthetic Exacerbation / Aggravation,1.04,0.205,0.042,0.2984,"CHEMBL272357 (tool, IC50=206.0 nM)"
+COL1A1,0.9052,1,False,False,14,0.1739,0.0664,0,,Causative_Anchor,0.37,0.068,-0.007,0.8961,

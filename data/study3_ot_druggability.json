@@ -1,0 +1,190 @@
+[
+  {
+    "symbol": "COL1A1",
+    "ensembl": "ENSG00000108821",
+    "n_safety_liab": 1,
+    "tractability": [
+      "SM:Structure with Ligand",
+      "AB:GO CC high conf",
+      "AB:UniProt loc med conf",
+      "AB:UniProt SigP or TMHMM",
+      "PR:Database Ubiquitination",
+      "PR:Half-life Data",
+      "OC:Approved Drug"
+    ]
+  },
+  {
+    "symbol": "DDIT3",
+    "ensembl": "ENSG00000175197",
+    "n_safety_liab": 1,
+    "tractability": []
+  },
+  {
+    "symbol": "EIF2AK3",
+    "ensembl": "ENSG00000172071",
+    "n_safety_liab": 0,
+    "tractability": [
+      "SM:Structure with Ligand",
+      "SM:High-Quality Ligand",
+      "SM:Druggable Family",
+      "AB:UniProt SigP or TMHMM",
+      "PR:Database Ubiquitination",
+      "PR:Half-life Data",
+      "PR:Small Molecule Binder"
+    ]
+  },
+  {
+    "symbol": "ERN1",
+    "ensembl": "ENSG00000178607",
+    "n_safety_liab": 0,
+    "tractability": [
+      "SM:Structure with Ligand",
+      "SM:High-Quality Ligand",
+      "SM:Med-Quality Pocket",
+      "SM:Druggable Family",
+      "AB:UniProt SigP or TMHMM",
+      "PR:Literature",
+      "PR:Database Ubiquitination",
+      "PR:Small Molecule Binder"
+    ]
+  },
+  {
+    "symbol": "GPX4",
+    "ensembl": "ENSG00000167468",
+    "n_safety_liab": 0,
+    "tractability": [
+      "SM:Structure with Ligand",
+      "SM:High-Quality Ligand",
+      "PR:Database Ubiquitination",
+      "PR:Half-life Data",
+      "PR:Small Molecule Binder"
+    ]
+  },
+  {
+    "symbol": "HDAC1",
+    "ensembl": "ENSG00000116478",
+    "n_safety_liab": 5,
+    "tractability": [
+      "SM:Approved Drug",
+      "SM:Structure with Ligand",
+      "SM:High-Quality Ligand",
+      "SM:Druggable Family",
+      "PR:Literature",
+      "PR:UniProt Ubiquitination",
+      "PR:Database Ubiquitination",
+      "PR:Half-life Data",
+      "PR:Small Molecule Binder",
+      "OC:Approved Drug"
+    ]
+  },
+  {
+    "symbol": "IL6",
+    "ensembl": "ENSG00000136244",
+    "n_safety_liab": 3,
+    "tractability": [
+      "SM:Structure with Ligand",
+      "SM:High-Quality Ligand",
+      "SM:Med-Quality Pocket",
+      "AB:Approved Drug",
+      "AB:UniProt loc high conf",
+      "AB:GO CC high conf",
+      "AB:UniProt SigP or TMHMM",
+      "PR:Database Ubiquitination",
+      "PR:Small Molecule Binder"
+    ]
+  },
+  {
+    "symbol": "SERPINE1",
+    "ensembl": "ENSG00000106366",
+    "n_safety_liab": 2,
+    "tractability": [
+      "SM:Advanced Clinical",
+      "SM:Structure with Ligand",
+      "SM:High-Quality Ligand",
+      "SM:High-Quality Pocket",
+      "SM:Druggable Family",
+      "AB:UniProt loc high conf",
+      "AB:GO CC high conf",
+      "AB:UniProt SigP or TMHMM",
+      "PR:Small Molecule Binder"
+    ]
+  },
+  {
+    "symbol": "SFRP1",
+    "ensembl": "ENSG00000104332",
+    "n_safety_liab": 0,
+    "tractability": [
+      "SM:High-Quality Ligand",
+      "SM:Druggable Family",
+      "AB:GO CC high conf",
+      "AB:UniProt loc med conf",
+      "AB:UniProt SigP or TMHMM",
+      "PR:Half-life Data",
+      "PR:Small Molecule Binder"
+    ]
+  },
+  {
+    "symbol": "SMAD3",
+    "ensembl": "ENSG00000166949",
+    "n_safety_liab": 0,
+    "tractability": [
+      "SM:High-Quality Ligand",
+      "SM:Med-Quality Pocket",
+      "SM:Druggable Family",
+      "AB:GO CC med conf",
+      "PR:Literature",
+      "PR:UniProt Ubiquitination",
+      "PR:Database Ubiquitination",
+      "PR:Half-life Data",
+      "PR:Small Molecule Binder"
+    ]
+  },
+  {
+    "symbol": "TGFBR1",
+    "ensembl": "ENSG00000106799",
+    "n_safety_liab": 0,
+    "tractability": [
+      "SM:Advanced Clinical",
+      "SM:Structure with Ligand",
+      "SM:High-Quality Ligand",
+      "SM:High-Quality Pocket",
+      "SM:Druggable Family",
+      "AB:UniProt loc high conf",
+      "AB:GO CC high conf",
+      "AB:UniProt SigP or TMHMM",
+      "AB:Human Protein Atlas loc",
+      "PR:Literature",
+      "PR:UniProt Ubiquitination",
+      "PR:Database Ubiquitination",
+      "PR:Half-life Data",
+      "PR:Small Molecule Binder"
+    ]
+  },
+  {
+    "symbol": "TNFSF11",
+    "ensembl": "ENSG00000120659",
+    "n_safety_liab": 0,
+    "tractability": [
+      "SM:High-Quality Ligand",
+      "AB:Approved Drug",
+      "AB:GO CC high conf",
+      "AB:UniProt loc med conf",
+      "AB:UniProt SigP or TMHMM",
+      "PR:Small Molecule Binder"
+    ]
+  },
+  {
+    "symbol": "XBP1",
+    "ensembl": "ENSG00000100219",
+    "n_safety_liab": 4,
+    "tractability": [
+      "SM:High-Quality Ligand",
+      "SM:Druggable Family",
+      "AB:UniProt loc med conf",
+      "AB:UniProt SigP or TMHMM",
+      "PR:UniProt Ubiquitination",
+      "PR:Database Ubiquitination",
+      "PR:Small Molecule Binder"
+    ]
+  }
+]

@@ -1,0 +1,252 @@
+{
+  "CHEMBL1163101": {
+    "mechanisms": [],
+    "activities": [
+      [
+        "CHEMBL272357",
+        null,
+        206.0,
+        "nM"
+      ],
+      [
+        "CHEMBL3265261",
+        null,
+        111.0,
+        "nM"
+      ],
+      [
+        "CHEMBL3265269",
+        null,
+        312.0,
+        "nM"
+      ],
+      [
+        "CHEMBL3265270",
+        null,
+        200.0,
+        "nM"
+      ],
+      [
+        "CHEMBL3265271",
+        null,
+        113.0,
+        "nM"
+      ],
+      [
+        "CHEMBL3265272",
+        null,
+        303.0,
+        "nM"
+      ]
+    ]
+  },
+  "CHEMBL325": {
+    "mechanisms": [
+      [
+        "CHEMBL98",
+        "Histone deacetylase 1 inhibitor",
+        4
+      ],
+      [
+        "CHEMBL272980",
+        "Histone deacetylase 1 inhibitor",
+        2
+      ]
+    ],
+    "activities": [
+      [
+        "CHEMBL323869",
+        null,
+        2.5,
+        "nM"
+      ],
+      [
+        "CHEMBL327146",
+        null,
+        1.0,
+        "nM"
+      ],
+      [
+        "CHEMBL116620",
+        null,
+        1.0,
+        "nM"
+      ],
+      [
+        "CHEMBL98",
+        "VORINOSTAT",
+        200.0,
+        "nM"
+      ],
+      [
+        "CHEMBL95552",
+        null,
+        4.0,
+        "nM"
+      ],
+      [
+        "CHEMBL97387",
+        null,
+        600.0,
+        "nM"
+      ]
+    ]
+  },
+  "CHEMBL3475": {
+    "mechanisms": [
+      [
+        "CHEMBL325424",
+        "Plasminogen activator inhibitor-1 inhibitor",
+        2
+      ]
+    ],
+    "activities": [
+      [
+        "CHEMBL10004",
+        null,
+        290.0,
+        "nM"
+      ],
+      [
+        "CHEMBL10230",
+        null,
+        900.0,
+        "nM"
+      ],
+      [
+        "CHEMBL10181",
+        null,
+        300.0,
+        "nM"
+      ],
+      [
+        "CHEMBL10240",
+        null,
+        510.0,
+        "nM"
+      ],
+      [
+        "CHEMBL10263",
+        null,
+        670.0,
+        "nM"
+      ],
+      [
+        "CHEMBL10014",
+        null,
+        500.0,
+        "nM"
+      ]
+    ]
+  },
+  "CHEMBL4295754": {
+    "mechanisms": [],
+    "activities": [
+      [
+        "CHEMBL5422297",
+        null,
+        120.0,
+        "nM"
+      ],
+      [
+        "CHEMBL5415644",
+        null,
+        130.0,
+        "nM"
+      ],
+      [
+        "CHEMBL5570241",
+        null,
+        542.5,
+        "nM"
+      ]
+    ]
+  },
+  "CHEMBL4439": {
+    "mechanisms": [
+      [
+        "CHEMBL2364611",
+        "TGF-beta receptor type I inhibitor",
+        2
+      ],
+      [
+        "CHEMBL3260567",
+        "TGF-beta receptor type I inhibitor",
+        2
+      ]
+    ],
+    "activities": [
+      [
+        "CHEMBL129677",
+        null,
+        34.0,
+        "nM"
+      ],
+      [
+        "CHEMBL118928",
+        null,
+        31.0,
+        "nM"
+      ],
+      [
+        "CHEMBL126789",
+        null,
+        151.0,
+        "nM"
+      ],
+      [
+        "CHEMBL129760",
+        null,
+        44.0,
+        "nM"
+      ],
+      [
+        "CHEMBL341280",
+        null,
+        31.0,
+        "nM"
+      ]
+    ]
+  },
+  "CHEMBL6030": {
+    "mechanisms": [],
+    "activities": [
+      [
+        "CHEMBL585927",
+        null,
+        1000.0,
+        "nM"
+      ],
+      [
+        "CHEMBL1667910",
+        null,
+        4.1,
+        "nM"
+      ],
+      [
+        "CHEMBL1667911",
+        null,
+        16.0,
+        "nM"
+      ],
+      [
+        "CHEMBL1667899",
+        null,
+        18.0,
+        "nM"
+      ],
+      [
+        "CHEMBL1614963",
+        null,
+        31.0,
+        "nM"
+      ],
+      [
+        "CHEMBL1614960",
+        null,
+        37.9,
+        "nM"
+      ]
+    ]
+  }
+}

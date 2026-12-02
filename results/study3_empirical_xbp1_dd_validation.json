@@ -1,0 +1,11 @@
+{
+  "n_shared_genes": 9959,
+  "spearman_xbp1_kd_in_oi_vs_emp_xbp1s_oi": {
+    "r": 0.0585,
+    "p": 5.278263564336762e-09
+  },
+  "spearman_cg_dd_vs_emp_xbp1s_dd": {
+    "r": 0.0167,
+    "p": 0.09534431567801799
+  }
+}

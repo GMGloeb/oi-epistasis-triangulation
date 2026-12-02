@@ -1,0 +1,219 @@
+{
+  "summary": {
+    "token": "MjAyNjEyMDEyMjQ1MDVfMjQ0OTQ%3D",
+    "projection": false,
+    "interactors": false,
+    "type": "OVERREPRESENTATION",
+    "sampleName": "",
+    "text": true,
+    "includeDisease": true
+  },
+  "expression": {
+    "columnNames": []
+  },
+  "identifiersNotFound": 547,
+  "pathwaysFound": 3,
+  "pathways": [
+    {
+      "stId": "R-HSA-381070",
+      "dbId": 381070,
+      "name": "IRE1alpha activates chaperones",
+      "species": {
+        "dbId": 48887,
+        "taxId": "9606",
+        "name": "Homo sapiens"
+      },
+      "llp": true,
+      "entities": {
+        "resource": "TOTAL",
+        "total": 101,
+        "found": 56,
+        "ratio": 0.006205837173579109,
+        "pValue": 6.508056099585602e-07,
+        "fdr": 0.0008311051955041115,
+        "exp": []
+      },
+      "reactions": {
+        "resource": "TOTAL",
+        "total": 53,
+        "found": 50,
+        "ratio": 0.00327787741975385
+      },
+      "inDisease": false
+    },
+    {
+      "stId": "R-HSA-381038",
+      "dbId": 381038,
+      "name": "XBP1(S) activates chaperone genes",
+      "species": {
+        "dbId": 48887,
+        "taxId": "9606",
+        "name": "Homo sapiens"
+      },
+      "llp": true,
+      "entities": {
+        "resource": "TOTAL",
+        "total": 95,
+        "found": 53,
+        "ratio": 0.005837173579109063,
+        "pValue": 1.066887285627871e-06,
+        "fdr": 0.0008311051955041115,
+        "exp": []
+      },
+      "reactions": {
+        "resource": "TOTAL",
+        "total": 47,
+        "found": 47,
+        "ratio": 0.0029067969571402066
+      },
+      "inDisease": false
+    },
+    {
+      "stId": "R-HSA-381119",
+      "dbId": 381119,
+      "name": "Unfolded Protein Response (UPR)",
+      "species": {
+        "dbId": 48887,
+        "taxId": "9606",
+        "name": "Homo sapiens"
+      },
+      "llp": false,
+      "entities": {
+        "resource": "TOTAL",
+        "total": 156,
+        "found": 75,
+        "ratio": 0.009585253456221198,
+        "pValue": 1.9621265920921616e-06,
+        "fdr": 0.0010183437012958318,
+        "exp": []
+      },
+      "reactions": {
+        "resource": "TOTAL",
+        "total": 99,
+        "found": 76,
+        "ratio": 0.006122827633125116
+      },
+      "inDisease": false
+    }
+  ],
+  "resourceSummary": [
+    {
+      "resource": "TOTAL",
+      "pathways": 8443,
+      "filtered": 8443
+    },
+    {
+      "resource": "UNIPROT",
+      "pathways": 8425,
+      "filtered": 8425
+    },
+    {
+      "resource": "ENSEMBL",
+      "pathways": 171,
+      "filtered": 171
+    }
+  ],
+  "speciesSummary": [
+    {
+      "dbId": 48887,
+      "taxId": "9606",
+      "name": "Homo sapiens",
+      "pathways": 1475,
+      "filtered": 1475
+    },
+    {
+      "dbId": 48898,
+      "taxId": "9913",
+      "name": "Bos taurus",
+      "pathways": 864,
+      "filtered": 864
+    },
+    {
+      "dbId": 48895,
+      "taxId": "10116",
+      "name": "Rattus norvegicus",
+      "pathways": 862,
+      "filtered": 862
+    },
+    {
+      "dbId": 49633,
+      "taxId": "9823",
+      "name": "Sus scrofa",
+      "pathways": 849,
+      "filtered": 849
+    },
+    {
+      "dbId": 49591,
+      "taxId": "9031",
+      "name": "Gallus gallus",
+      "pathways": 838,
+      "filtered": 838
+    },
+    {
+      "dbId": 48892,
+      "taxId": "10090",
+      "name": "Mus musculus",
+      "pathways": 835,
+      "filtered": 835
+    },
+    {
+      "dbId": 49646,
+      "taxId": "9615",
+      "name": "Canis familiaris",
+      "pathways": 816,
+      "filtered": 816
+    },
+    {
+      "dbId": 205621,
+      "taxId": "8364",
+      "name": "Xenopus tropicalis",
+      "pathways": 666,
+      "filtered": 666
+    },
+    {
+      "dbId": 68323,
+      "taxId": "7955",
+      "name": "Danio rerio",
+      "pathways": 605,
+      "filtered": 605
+    },
+    {
+      "dbId": 56210,
+      "taxId": "7227",
+      "name": "Drosophila melanogaster",
+      "pathways": 286,
+      "filtered": 286
+    },
+    {
+      "dbId": 170941,
+      "taxId": "44689",
+      "name": "Dictyostelium discoideum",
+      "pathways": 183,
+      "filtered": 183
+    },
+    {
+      "dbId": 68324,
+      "taxId": "4896",
+      "name": "Schizosaccharomyces pombe",
+      "pathways": 81,
+      "filtered": 81
+    },
+    {
+      "dbId": 68322,
+      "taxId": "4932",
+      "name": "Saccharomyces cerevisiae",
+      "pathways": 76,
+      "filtered": 76
+    },
+    {
+      "dbId": 170928,
+      "taxId": "5833",
+      "name": "Plasmodium falciparum",
+      "pathways": 7,
+      "filtered": 7
+    }
+  ],
+  "warnings": [
+    "Missing header. Using a default one."
+  ]
+}
